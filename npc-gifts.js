@@ -29,7 +29,8 @@ function render() {
     if (q && hay.indexOf(q) < 0) return;
     out.push(
       '<div class="row">' +
-        '<div class="npc">' + hl(r[0], q) + (r[1] ? "<small>" + hl(r[1], q) + "</small>" : "") + "</div>" +
+        '<div class="who"><span class="frame"><img src="img/npc/' + r[0].toLowerCase() + '.png" width="64" height="64" alt="" loading="lazy" onerror="this.parentNode.hidden=true"></span>' +
+          '<div class="npc">' + hl(r[0], q) + (r[1] ? "<small>" + hl(r[1], q) + "</small>" : "") + "</div></div>" +
         '<div class="perfect"><span class="label">Perfect +80</span><div class="items">' + items(r[2], q) + "</div></div>" +
         '<div class="good"><span class="label">Good +45</span><div class="items">' + items(r[3], q) + "</div></div>" +
       "</div>"
