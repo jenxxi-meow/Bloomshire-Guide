@@ -29,6 +29,7 @@ header.top {
   gap: 8px 24px;
 }
 .cols {
+  font-family: var(--font-head);
   margin-top: 16px;
   padding: 8px 20px 10px;
   border-bottom: 3px solid var(--ink);
@@ -50,8 +51,8 @@ header.top {
   box-shadow: 4px 4px 0 var(--ink);
 }
 .row > div { min-width: 0; }
-.npc { font-weight: 700; font-size: 1.3rem; line-height: 1.2; }
-.npc small { display: block; font-weight: 400; color: var(--muted); font-size: 0.85rem; }
+.npc { font-family: var(--font-head); font-weight: 700; font-size: 1.3rem; line-height: 1.2; }
+.npc small { font-family: var(--font); display: block; font-weight: 400; color: var(--muted); font-size: 0.85rem; }
 .items { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-start; }
 .chip { padding: 1px 10px 2px; font-size: 1rem; border: 2px solid currentColor; overflow-wrap: anywhere; }
 .perfect .chip { background: var(--perfect-bg); color: var(--perfect); }
@@ -68,6 +69,7 @@ mark { background: var(--mark); color: inherit; }
   .row { grid-template-columns: 1fr; gap: 10px; padding: 14px 16px; }
   .npc small { display: inline; margin-left: 6px; }
   .label {
+    font-family: var(--font-head);
     display: block;
     margin-bottom: 4px;
     font-size: 0.85rem;
