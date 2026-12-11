@@ -46,6 +46,9 @@ function esc(s) {
     return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
   });
 }
+function slug(n) {
+  return n.toLowerCase().replace(/'/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+}
 function escRe(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
 
 function terms() {
@@ -101,6 +104,13 @@ function drawPills(ts) {
   }).join("");
 }
 
+function strength(d) {
+  if (d.boost === "region") return { pct: "90 min", sub: "region boost", tier: "r" };
+  if (d.lvl >= 20) return { pct: "+20%", sub: "for 45 min", tier: "20" };
+  if (d.lvl >= 10) return { pct: "+15%", sub: "for 30 min", tier: "15" };
+  return { pct: "+10%", sub: "for 20 min", tier: "10" };
+}
+
 function render() {
   var ts = terms();
   var hl = makeHl(ts);
@@ -115,9 +125,11 @@ function render() {
       return '<button type="button" class="ing" data-ing="' + esc(n.name) + '" title="Show dishes that use ' + esc(n.name) + '"><b>' + n.qty + "</b> " + label + "</button>";
     }).join("");
     return '<article class="dish">' +
-      '<div class="dhead"><div class="dname">' + (showName ? hl(d.name) : esc(d.name)) + '</div><span class="lvl">Lv ' + d.lvl + "</span></div>" +
+      '<div class="who"><span class="frame"><img src="img/dishes/' + slug(d.name) + '.png" width="64" height="64" alt="" loading="lazy" onerror="this.parentNode.hidden=true"></span>' +
+        '<div class="dhead"><div class="dname">' + (showName ? hl(d.name) : esc(d.name)) + '</div><span class="lvl">Lv ' + d.lvl + "</span></div></div>" +
       '<div class="ings">' + ings + "</div>" +
       '<div class="meta"><span class="energy">Energy <b>' + d.energy + '</b></span><span class="boost ' + d.boost + '">' + esc(d.boostText) + "</span></div>" +
+      (function () { var t = strength(d); return '<div class="pct t' + t.tier + '"><b>' + t.pct + "</b><span>" + t.sub + "</span></div>"; })() +
     "</article>";
   }).join("");
 
