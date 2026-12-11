@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cooking Guide | Bloomshire Game Guide</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Pixelify+Sans:wght@400;600;700&display=swap">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="cooking.css">
+<style>[hidden]{display:none!important}</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav" aria-label="Site">
+    <a class="brand" href="index.html"><svg viewBox="0 0 5 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="#ff7aa8" d="M2 0h1v1h-1zM1 1h1v1h-1zM3 1h1v1h-1zM0 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM3 3h1v1h-1zM2 4h1v1h-1z"/><path fill="#ffd85e" d="M2 1h1v1h-1zM1 2h3v1h-3zM2 3h1v1h-1z"/><path fill="#68b85a" d="M2 5h1v3h-1zM3 5h1v1h-1zM1 6h1v1h-1z"/></svg>Bloomshire Game Guide</a>
+    <a class="link" href="index.html">Home</a>
+    <a class="link" href="npc-gifts.html">NPC Gift Guide</a>
+    <a class="link" href="cooking.html" aria-current="page">Cooking Guide</a>
+    <button class="toggle" id="theme-toggle" type="button">Dark mode</button>
+  </nav>
+
+  <h1 class="page-title">Cooking Guide</h1>
+  <p class="lead">All 84 dishes. Search by dish or ingredient, pick a boost, and sort the list however you like.</p>
+
+  <section class="panel" aria-label="Search and filters">
+    <div class="ctl-row">
+      <div class="field grow">
+        <label class="lbl" for="q">Search</label>
+        <input id="q" type="search" placeholder="Search a dish or ingredient" autocomplete="off">
+      </div>
+      <div class="field">
+        <label class="lbl" for="scope">Look in</label>
+        <select id="scope">
+          <option value="all">Dish name or ingredient</option>
+          <option value="ing">Ingredient only</option>
+          <option value="dish">Dish name only</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="lbl" for="lvl">My cooking level</label>
+        <select id="lvl"></select>
+      </div>
+      <div class="field">
+        <label class="lbl" for="sort">Sort by</label>
+        <select id="sort">
+          <option value="lvl-asc">Level, low to high</option>
+          <option value="lvl-desc">Level, high to low</option>
+          <option value="name">Name, A to Z</option>
+          <option value="energy-desc">Energy, high to low</option>
+          <option value="energy-asc">Energy, low to high</option>
+        </select>
+      </div>
+    </div>
+    <div class="field">
+      <span class="lbl" id="boost-lbl">Boost</span>
+      <div class="pills" id="pills" role="group" aria-labelledby="boost-lbl"></div>
+    </div>
+    <p class="hint">Tip: tap any ingredient on a dish to see every dish that uses it. Separate several ingredients with commas to find dishes that need all of them.</p>
+  </section>
+
+  <div class="resbar">
+    <span class="count" id="count" aria-live="polite"></span>
+    <button class="btn" id="reset" type="button">Reset filters</button>
+  </div>
+
+  <div id="list"></div>
+  <p class="empty" id="empty" hidden>No dishes match. Try a shorter search or clear a filter.</p>
+
+  <h2 class="more-title">Cooking basics</h2>
+
+  <details class="info">
+    <summary>How cooking works</summary>
+    <div class="in">
+      <ul>
+        <li>Raw food gives no energy, so cook it first. Cook at the stove in your cottage or at the Bakery.</li>
+        <li>Cooking costs Gold and energy and takes time. One pot runs at a time per stove. Press Cook again to collect finished dishes from any stove.</li>
+        <li>Cooking more portions at once multiplies the Gold and energy cost. Each portion after the first adds half the time again.</li>
+        <li>Food gives at most one full energy bar per day, resetting after midnight UTC. Cooked food also heals, even at full energy.</li>
+        <li>Each dish gives at least half again the energy it took to make.</li>
+        <li>Dishes can't be sold to shops. Sell them at the Market Hall. A dish's value is the cost of its ingredients, plus the Gold to cook it, plus a quarter more.</li>
+        <li>Meals of different kinds stack. A new meal replaces only the last one of its own kind.</li>
+        <li>Fried Mushrooms, Stuffed Mushrooms and Mushroom Risotto heal 1 health every 2 seconds for 2, 3 or 4 minutes. They also make 1 in 12 blows land twice as hard while active. Only one works at a time.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="info">
+    <summary>Cost per portion and boost strength</summary>
+    <div class="in">
+      <div class="tbl"><table>
+        <thead><tr><th>Cooking level</th><th>Gold</th><th>Energy</th><th>Time on fire</th></tr></thead>
+        <tbody>
+          <tr><td>1 to 4</td><td>100</td><td>None</td><td>1 minute</td></tr>
+          <tr><td>5 to 9</td><td>400</td><td>1</td><td>3 minutes</td></tr>
+          <tr><td>10 to 14</td><td>1,000</td><td>2</td><td>8 minutes</td></tr>
+          <tr><td>15 to 20</td><td>2,500</td><td>3</td><td>20 minutes</td></tr>
+          <tr><td>21 and over</td><td>6,000</td><td>4</td><td>45 minutes</td></tr>
+        </tbody>
+      </table></div>
+      <div class="tbl"><table>
+        <thead><tr><th>Cooking level</th><th>Boost</th><th>Lasts</th></tr></thead>
+        <tbody>
+          <tr><td>1 to 9</td><td>+10%</td><td>20 minutes</td></tr>
+          <tr><td>10 to 19</td><td>+15%</td><td>30 minutes</td></tr>
+          <tr><td>20 and over</td><td>+20%</td><td>45 minutes</td></tr>
+        </tbody>
+      </table></div>
+      <p>Fairy Rose Tea and Fireheart Chili give their region's boost for 90 minutes.</p>
+    </div>
+  </details>
+
+  <details class="info">
+    <summary>Staples from Hollin's Farm</summary>
+    <div class="in">
+      <p>Flour and sugar are made at the water mill. Cream, butter and cheese are made at the dairy in Hollin's barn. Press E to use them. No shop buys these.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Made</th><th>From</th><th>Where</th><th>Cost</th><th>Time</th></tr></thead>
+        <tbody>
+          <tr><td><img class="mini" src="img/staples/flour.png" width="32" height="32" alt="">Flour</td><td>2 Wheat</td><td>Water mill</td><td>50 Gold, 1 energy</td><td>2 minutes</td></tr>
+          <tr><td><img class="mini" src="img/staples/sugar.png" width="32" height="32" alt="">2 Sugar</td><td>Beetroot</td><td>Water mill</td><td>50 Gold, 1 energy</td><td>3 minutes</td></tr>
+          <tr><td><img class="mini" src="img/staples/cream.png" width="32" height="32" alt="">Cream</td><td>Milk</td><td>Dairy</td><td>150 Gold, 2 energy</td><td>5 minutes</td></tr>
+          <tr><td><img class="mini" src="img/staples/butter.png" width="32" height="32" alt="">Butter</td><td>Milk</td><td>Dairy</td><td>150 Gold, 2 energy</td><td>10 minutes</td></tr>
+          <tr><td><img class="mini" src="img/staples/cheese.png" width="32" height="32" alt="">Cheese</td><td>2 Milk</td><td>Dairy</td><td>300 Gold, 2 energy</td><td>2 hours</td></tr>
+          <tr><td><img class="mini" src="img/staples/goat-cheese.png" width="32" height="32" alt="">Goat Cheese</td><td>2 Goat Milk</td><td>Dairy</td><td>300 Gold, 2 energy</td><td>2 hours</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </details>
+
+  <details class="info">
+    <summary>Boss dishes and premium dishes</summary>
+    <div class="in">
+      <p>Boss dishes can be cooked at any stove. Each lasts 30 minutes. You can have 3 active at once and their boosts stack. A 4th isn't eaten until one runs out.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Dish</th><th>Ingredients</th><th>Effect</th></tr></thead>
+        <tbody>
+          <tr><td>Swiftwind Tonic</td><td>2 Sapphire Blueberry, 1 Snow Pea</td><td>One more dash. Dashes recharge twice as fast.</td></tr>
+          <tr><td>Warlord's Stew</td><td>2 Sunfire Pepper, 1 Black Tomato, 1 Dragon Fruit</td><td>Swing 30% quicker, strike 25% harder.</td></tr>
+          <tr><td>Golden Feast</td><td>2 Golden Pumpkin, 1 Diamond Strawberry, 1 Dragon Fruit, 1 Blue Corn</td><td>Walk 25% faster, swing 25% quicker, strike 30% harder, one more dash.</td></tr>
+        </tbody>
+      </table></div>
+      <p>Premium dishes last 30 minutes each, except Sapphire Jam at 15.</p>
+      <ul>
+        <li><b>Sunfire Chili:</b> blows hit 30% harder, walk 30% faster, swing 15% quicker.</li>
+        <li><b>Diamond Tart:</b> blows hurt you 30% less, skill XP +30%.</li>
+        <li><b>Golden Pie:</b> +40 health and +50 energy.</li>
+        <li><b>Sapphire Jam:</b> energy regenerates 30% faster (still slower than sleeping). Heavy attack is also ready a fifth sooner while active.</li>
+      </ul>
+      <p>Caps on all food boosts combined: at most +50% damage, +50% swing speed, +50% walk speed, one extra dash (3 total), and dash recharge at most twice as fast. Dungeon boons are not food and stack on top.</p>
+    </div>
+  </details>
+
+  <p class="source">Source: <a href="https://docs.bloomshire.xyz/skills/cooking" target="_blank" rel="noopener">Bloomshire docs, Cooking</a>, including the dish pictures. Unofficial fan guide. Not affiliated with Bloomshire.</p>
+</div>
+<script src="cooking-data.js"></script>
+<script src="cooking.js"></script>
+</body>
+</html>
