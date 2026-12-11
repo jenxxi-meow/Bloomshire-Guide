@@ -117,9 +117,9 @@
 .ing.note { cursor: default; font-style: italic; display: inline-block; }
 .meta { display: grid; gap: 8px; align-content: start; justify-items: start; }
 .pct { display: grid; justify-items: center; text-align: center; padding: 6px 8px; background: var(--accent-soft); border: 3px solid var(--ink); }
-.pct b { font-family: var(--font-head); font-size: 1.5rem; line-height: 1.1; color: var(--fg); }
+.pct b { font-family: var(--font); font-weight: 700; font-variant-numeric: lining-nums; letter-spacing: 0.02em; font-size: 1.5rem; line-height: 1.1; color: var(--fg); }
 .pct span { font-size: 0.8rem; color: var(--muted); }
-.pct.tr b { font-size: 1.1rem; }
+.pct.tr b { font-size: 1.05rem; }
 .energy { font-size: 0.95rem; color: var(--muted); }
 .energy b { color: var(--fg); }
 

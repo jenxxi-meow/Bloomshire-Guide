@@ -215,3 +215,12 @@ h1 {
 .guide .meta { font-size: 0.9rem; color: var(--accent-ink); font-weight: 600; font-variant-numeric: tabular-nums; }
 .foot { margin: 48px 0 0; font-size: 0.9rem; color: var(--muted); }
 @media (prefers-reduced-motion: reduce) { .guide:hover, .guide:active { transform: none; } }
+
+.about { display: flex; gap: 18px; align-items: center; margin-top: 28px; padding: 18px 20px; background: var(--surface); border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); }
+.about .pfp { flex: none; width: 80px; height: 80px; border: 3px solid var(--ink); background: var(--accent-soft); object-fit: cover; }
+.about h2 { margin: 0 0 6px; font-family: var(--font-head); font-size: 1.3rem; }
+.about p { margin: 0 0 10px; }
+.socials { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 22px; }
+.socials span { display: inline-block; margin-right: 8px; padding: 0 8px 1px; font-size: 0.85rem; background: var(--accent-soft); border: 2px solid var(--ink); }
+.socials a { color: var(--fg); font-weight: 700; }
+@media (max-width: 560px) { .about { flex-direction: column; align-items: flex-start; } }
